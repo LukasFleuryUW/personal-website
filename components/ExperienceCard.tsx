@@ -100,9 +100,11 @@ function MediaTile({
 export default function ExperienceCard({
   index,
   data,
+  id,
 }: {
   index: number;
   data: Experience;
+  id?: string;
 }) {
   const layout = data.imageLayout ?? "side";
 
@@ -127,7 +129,7 @@ export default function ExperienceCard({
   const stripAspect = data.mediaAspect ?? "aspect-[4/5]";
 
   return (
-    <article className="grid gap-6 border-t border-white/5 py-10 md:grid-cols-[140px_1fr] md:gap-12">
+    <article id={id} className="scroll-mt-24 grid gap-6 border-t border-white/5 py-10 md:grid-cols-[140px_1fr] md:gap-12">
       <div className="flex items-baseline gap-3 font-mono text-xs uppercase tracking-[0.18em] text-ink-subtle md:flex-col md:items-start md:gap-2">
         <span>{String(index).padStart(2, "0")}</span>
         <span className="text-ink-muted">{data.period}</span>

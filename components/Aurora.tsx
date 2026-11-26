@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * A matrix of dots with two overlapping curved waves of warm orange light
@@ -9,6 +10,11 @@ import { useEffect, useRef } from "react";
  */
 export default function DotMatrix() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  // On text-heavy pages, the wave only runs in the side margins; the middle
+  // keeps the faint static dot grid so it still looks textured.
+  const pathname = usePathname() ?? "";
+  const marginsOnly = /^\/(about|work|projects\/[^/]+)(\/|$)/.test(pathname);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -112,9 +118,17 @@ export default function DotMatrix() {
           }
           k = Math.min(1, k);
 
+          // Calm the wave in the centre column, easing back in over 320px
+          // (smoothstep) so it fades out gradually instead of cutting off
+          if (marginsOnly) {
+            const fromEdge = Math.abs(x - width / 2) - 520;
+            const f = Math.min(1, Math.max(0, fromEdge / 320));
+            k *= f * f * (3 - 2 * f);
+          }
+
           // Baseline warm tint so the grid is never fully cold
           // Even at k = 0, dots are a soft, subtle orange
-          const baseAlpha = 0.12;
+          const baseAlpha = 0.18;
           const alpha = baseAlpha + 0.8 * k;
           const radius = BASE_RADIUS + (PEAK_RADIUS - BASE_RADIUS) * k;
 
@@ -142,7 +156,7 @@ export default function DotMatrix() {
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, []);
+  }, [marginsOnly]);
 
   return (
     <canvas
