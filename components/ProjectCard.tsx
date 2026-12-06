@@ -11,6 +11,7 @@ export default function ProjectCard({
   maxTags = 6,
   className = "",
   tabIndex,
+  inCarousel = false,
 }: {
   project: Experience;
   index: number;
@@ -18,8 +19,9 @@ export default function ProjectCard({
   maxTags?: number;
   className?: string;
   tabIndex?: number;
+  inCarousel?: boolean;
 }) {
-  const cover = p.image ?? {
+  const cover = p.cardImage ?? p.image ?? {
     src: p.video!.poster ?? "",
     alt: p.video!.alt,
   };

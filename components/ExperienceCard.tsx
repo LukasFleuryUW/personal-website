@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import VideoBlock from "./VideoBlock";
 
 export type MediaImage = { type?: "image"; src: string; alt: string; badge?: string };
@@ -39,10 +40,37 @@ export type Experience = {
     alt: string;
     badge?: string;
   }[];
+  // Full-width video under the 2-column strip (spans both columns). `aspect` should match the
+  // clip's real ratio so it isn't cropped, e.g. "aspect-[1920/1032]".
+  wideVideo?: {
+    src: string;
+    poster?: string;
+    alt: string;
+    hasSound?: boolean;
+    badge?: string;
+    aspect: string;
+  };
+  // Full-width image rendered under `wideVideo`. `aspect` should match the image's real ratio.
+  wideImage?: {
+    src: string;
+    alt: string;
+    badge?: string;
+    aspect: string;
+  };
+  // Labelled spec lists rendered under the last media piece (e.g. "The Hardware", "The Software").
+  details?: {
+    heading: string;
+    items: {
+      label?: string; // bold lead-in, e.g. "ROS 2"
+      text: string;
+      link?: { text: string; href: string }; // optional inline link appended after `text`
+    }[];
+  }[];
   imageLayout?: "side" | "wide";
   mediaAspect?: string; // Tailwind aspect class for the side-by-side media strip
   cardFit?: "cover" | "contain"; // how the landing-card cover image fits
   cardRotate?: 0 | 90 | 180 | 270; // clockwise rotation of the landing-card cover
+  cardImage?: { src: string; alt: string }; // card cover (carousel + /projects) only; project page media still uses `image`
 };
 
 function MediaBadge({ label }: { label: string }) {
@@ -198,7 +226,70 @@ export default function ExperienceCard({
                   sizes="(min-width: 768px) 340px, 100vw"
                 />
               ))}
+              {data.wideVideo ? (
+                <MediaTile
+                  media={{
+                    type: "video",
+                    src: data.wideVideo.src,
+                    poster: data.wideVideo.poster,
+                    alt: data.wideVideo.alt,
+                    hasSound: data.wideVideo.hasSound,
+                    badge: data.wideVideo.badge,
+                  }}
+                  aspect={data.wideVideo.aspect}
+                  sizes="(min-width: 768px) 700px, 100vw"
+                  className="sm:col-span-2"
+                />
+              ) : null}
+              {data.wideImage ? (
+                <MediaTile
+                  media={{
+                    type: "image",
+                    src: data.wideImage.src,
+                    alt: data.wideImage.alt,
+                    badge: data.wideImage.badge,
+                  }}
+                  aspect={data.wideImage.aspect}
+                  sizes="(min-width: 768px) 700px, 100vw"
+                  className="sm:col-span-2"
+                />
+              ) : null}
             </div>
+            {data.details?.length ? (
+              <div className="mt-10 grid gap-8 sm:max-w-[85%] sm:grid-cols-2">
+                {data.details.map((section) => (
+                  <section key={section.heading}>
+                    <h4 className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
+                      {section.heading}
+                    </h4>
+                    <ul className="mt-4 space-y-2 text-ink-muted text-haze">
+                      {section.items.map((item, i) => (
+                        <li key={i} className="flex gap-3 leading-relaxed">
+                          <span className="mt-2.5 h-px w-4 shrink-0 bg-white/20" />
+                          <span>
+                            {item.label ? (
+                              <span className="font-medium text-ink">{item.label}: </span>
+                            ) : null}
+                            {item.text}
+                            {item.link ? (
+                              <>
+                                {" "}
+                                <Link
+                                  href={item.link.href}
+                                  className="text-accent underline-offset-4 hover:underline"
+                                >
+                                  {item.link.text}
+                                </Link>
+                              </>
+                            ) : null}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            ) : null}
           </>
         ) : layout === "side" ? (
           <div className="mt-6 grid gap-6 md:grid-cols-[280px_1fr] md:gap-8">

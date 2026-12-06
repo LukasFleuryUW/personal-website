@@ -198,6 +198,7 @@ export default function ProjectCarousel() {
               index={i + 1}
               sizes="320px"
               maxTags={3}
+              inCarousel
             />
           </div>
         ))}

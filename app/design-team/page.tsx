@@ -30,7 +30,7 @@ export default function DesignTeamPage() {
       <div className="fade-up flex items-center gap-4 pt-8 sm:gap-6 md:pt-16">
         <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] md:h-24 md:w-24">
           <Image
-            src="/watflight-logo.png"
+            src="/images/watflight-logo.png"
             alt="WATFlight logo"
             width={72}
             height={72}

@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "Lukas Fleury",
     images: [
       {
-        url: "/og-image.png",
+        url: "/images/og-image.png",
         width: 1200,
         height: 630,
         alt: "Lukas Fleury — Mechanical Engineering portfolio",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: "Lukas Fleury | Mechanical Engineering",
     description:
       "I design, build, and automate — robotic arms, drones, and whatever's on the bench next.",
-    images: ["/og-image.png"],
+    images: ["/images/og-image.png"],
   },
 };
 

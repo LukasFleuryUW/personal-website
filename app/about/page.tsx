@@ -27,7 +27,7 @@ const timeline = [
   {
     year: "Fall 2026",
     title: "LiftWerx · Operations Engineer Co-op",
-    body: "Own lift-plan production for 6 field crews across North America: procedures, crane loads, rigging dimensions, and site layouts for up-tower turbine work. Small design and drawing work between plans.",
+    body: "Own lift-plan production for 12 field crews across North America: procedures, crane loads, rigging dimensions, and site layouts for up-tower turbine work. Small design and drawing work between plans.",
   },
   {
     year: "Winter 2026",
@@ -69,7 +69,7 @@ export default function AboutPage() {
         <div className="fade-up-1">
           <div className="relative aspect-square w-full max-w-[240px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
             <Image
-              src="/images/headshot.jpg"
+              src="/images-dec-06/headshot.jpg"
               alt="Portrait of Lukas Fleury"
               fill
               sizes="(min-width: 768px) 240px, 60vw"
@@ -82,15 +82,17 @@ export default function AboutPage() {
         <div className="max-w-2xl space-y-6 text-lg leading-relaxed text-ink-muted text-haze">
           <p className="fade-up-2">
             My interest in engineering started well before university. I spent
-            time working in sheet metal shops and competing in machining, which
-            gave me an appreciation for how things are actually made and the
-            people behind the work. Those experiences shaped how I approach
-            engineering today, with an emphasis on learning from others, taking
-            responsibility, and working as part of a team.
+            time working in both manufacturing and sheet metal shops, which gave
+            me an appreciation for how things are actually made and the people
+            behind the work. I&apos;ve spent hundreds of hours operating
+            manufacturing equipment, and had the opportunity to compete
+            provincially in precision machining. This grew an emphasis on
+            learning from others, taking responsibility, and working as part of
+            a team.
           </p>
           <p className="fade-up-2">
             Through high school and university design teams, I&apos;ve had the
-            opportunity to put that approach into practice. I&apos;ve worked
+            chance to put that approach into practice. I&apos;ve worked
             alongside others to tackle challenging problems, develop ideas, and
             turn designs into something tangible.
           </p>
@@ -159,8 +161,8 @@ export default function AboutPage() {
             </div>
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/8 bg-white/[0.02]">
               <Image
-                src="/images/welding.png"
-                alt="MIG welding, sparks flying, viewed through a welding helmet"
+                src="/images-dec-06/outsideofeng.PNG"
+                alt="Lukas outside of engineering"
                 fill
                 sizes="(min-width: 1024px) 280px, 45vw"
                 className="object-cover"
@@ -172,15 +174,13 @@ export default function AboutPage() {
             <p>
               Outside of engineering, I&apos;m usually still finding ways to
               work with my hands. Whether it&apos;s working on my own car, from
-              coilovers and headlight swaps to exhaust work, or spending time
-              welding with MIG, I&apos;ve always enjoyed figuring out
-              how things work and making them better. I also enjoy teaching
-              others how to use a mill and tend to look for any excuse to make
+              coil-overs and headlight swaps to exhaust work, or tinkering on
+              random projects, I&apos;ve always enjoyed figuring out how things
+              work and making them better. I tend to look for any excuse to make
               something myself rather than buy it. There&apos;s something
               especially satisfying about taking an idea from a drawing and
               turning it into something real.
             </p>
-            <p>If you&apos;re into any of the same things, feel free to say hi.</p>
           </div>
         </div>
       </section>
