@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import VideoBlock from "./VideoBlock";
+import GearboxViewer3D from "./GearboxViewer3D";
 
 export type MediaImage = { type?: "image"; src: string; alt: string; badge?: string };
 export type MediaVideo = {
@@ -52,6 +53,13 @@ export type Experience = {
   };
   // Full-width image rendered under `wideVideo`. `aspect` should match the image's real ratio.
   wideImage?: {
+    src: string;
+    alt: string;
+    badge?: string;
+    aspect: string;
+  };
+  // Full-width interactive 3D model (.glb) rendered after `wideImage`.
+  model3d?: {
     src: string;
     alt: string;
     badge?: string;
@@ -129,12 +137,30 @@ export default function ExperienceCard({
   index,
   data,
   id,
+  mediaFirst = false,
 }: {
   index: number;
   data: Experience;
   id?: string;
+  // Projects pass true: media first, text after. Work page keeps text first.
+  mediaFirst?: boolean;
 }) {
   const layout = data.imageLayout ?? "side";
+
+  // `width` keeps the text inside the same margins as the media above/below it.
+  // Project pages (mediaFirst) justify the bullets so each line runs to both
+  // edges; hyphens-auto keeps justified lines from leaving wide word gaps.
+  const justified = mediaFirst;
+  const bulletList = (className: string) => (
+    <ul className={`space-y-2 text-ink-muted text-haze ${className}`}>
+      {data.bullets.map((b, i) => (
+        <li key={i} className="flex gap-3 leading-relaxed">
+          <span className="mt-2.5 h-px w-4 shrink-0 bg-white/20" />
+          <span className={justified ? "text-justify hyphens-auto" : ""}>{b}</span>
+        </li>
+      ))}
+    </ul>
+  );
 
   const hasImage = !!data.image;
   const hasVideo = !!data.video;
@@ -173,17 +199,10 @@ export default function ExperienceCard({
         </div>
 
         {hasBoth ? (
-          /* Bullets on top, then a 2-column media strip (photo + video) below */
+          /* 2-column media strip (photo + video) with bullets before or after it */
           <>
-            <ul className="mt-6 space-y-2 text-ink-muted text-haze">
-              {data.bullets.map((b, i) => (
-                <li key={i} className="flex gap-3 leading-relaxed">
-                  <span className="mt-2.5 h-px w-4 shrink-0 bg-white/20" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 grid gap-4 sm:max-w-[85%] sm:grid-cols-2">
+            {mediaFirst ? null : bulletList("mt-6 sm:max-w-[85%]")}
+            <div className={`${mediaFirst ? "mt-6" : "mt-8"} grid gap-4 sm:max-w-[85%] sm:grid-cols-2`}>
               {imageMedia ? (
                 <MediaTile
                   media={imageMedia}
@@ -254,7 +273,16 @@ export default function ExperienceCard({
                   className="sm:col-span-2"
                 />
               ) : null}
+              {data.model3d ? (
+                <div
+                  className={`relative w-full overflow-hidden rounded-xl border-2 border-accent/30 bg-white/[0.02] sm:col-span-2 ${data.model3d.aspect}`}
+                >
+                  {data.model3d.badge ? <MediaBadge label={data.model3d.badge} /> : null}
+                  <GearboxViewer3D src={data.model3d.src} alt={data.model3d.alt} />
+                </div>
+              ) : null}
             </div>
+            {mediaFirst ? bulletList("mt-8 sm:max-w-[85%]") : null}
             {data.details?.length ? (
               <div className="mt-10 grid gap-8 sm:max-w-[85%] sm:grid-cols-2">
                 {data.details.map((section) => (
@@ -266,7 +294,7 @@ export default function ExperienceCard({
                       {section.items.map((item, i) => (
                         <li key={i} className="flex gap-3 leading-relaxed">
                           <span className="mt-2.5 h-px w-4 shrink-0 bg-white/20" />
-                          <span>
+                          <span className={justified ? "text-justify hyphens-auto" : ""}>
                             {item.label ? (
                               <span className="font-medium text-ink">{item.label}: </span>
                             ) : null}
@@ -301,27 +329,13 @@ export default function ExperienceCard({
               />
             ) : null}
 
-            <ul className="space-y-2 text-ink-muted text-haze">
-              {data.bullets.map((b, i) => (
-                <li key={i} className="flex gap-3 leading-relaxed">
-                  <span className="mt-2.5 h-px w-4 shrink-0 bg-white/20" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
+            {bulletList("")}
           </div>
         ) : (
           <>
-            <ul className="mt-6 space-y-2 text-ink-muted text-haze">
-              {data.bullets.map((b, i) => (
-                <li key={i} className="flex gap-3 leading-relaxed">
-                  <span className="mt-2.5 h-px w-4 shrink-0 bg-white/20" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
+            {mediaFirst ? null : bulletList("mt-6")}
             {(imageMedia || videoMedia) ? (
-              <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-xl border-2 border-accent/30 bg-white/[0.02]">
+              <div className={`relative ${mediaFirst ? "mt-6" : "mt-8"} aspect-[16/9] w-full overflow-hidden rounded-xl border-2 border-accent/30 bg-white/[0.02]`}>
                 {(videoMedia ?? imageMedia)!.type === "video" ? (
                   <VideoBlock
                     src={videoMedia!.src}
@@ -341,11 +355,27 @@ export default function ExperienceCard({
                 )}
               </div>
             ) : null}
+            {data.extraImages?.map((img, i) => (
+              <div
+                key={`wxi-${i}`}
+                className="relative mt-4 aspect-[16/9] w-full overflow-hidden rounded-xl border-2 border-accent/30 bg-white/[0.02]"
+              >
+                {img.badge ? <MediaBadge label={img.badge} /> : null}
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(min-width: 768px) 720px, 100vw"
+                  className="object-contain"
+                />
+              </div>
+            ))}
+            {mediaFirst ? bulletList("mt-8") : null}
           </>
         )}
 
         {data.tags?.length ? (
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className={`mt-5 flex flex-wrap gap-2 ${justified && hasBoth ? "sm:max-w-[85%]" : ""}`}>
             {data.tags.map((t) => (
               <span
                 key={t}

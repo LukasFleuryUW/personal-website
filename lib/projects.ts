@@ -111,6 +111,12 @@ export const projects: Experience[] = [
       poster: "/images/gearbox-video-poster.jpg",
       alt: "3D-printed 28:1 planetary gearbox under torque load",
     },
+    model3d: {
+      src: "/gearbox.glb",
+      alt: "Interactive 3D model of the two-stage 28:1 planetary gearbox",
+      badge: "Interactive 3D",
+      aspect: "aspect-[16/9]",
+    },
     mediaAspect: "aspect-[4/5]",
   },
   {
@@ -128,6 +134,13 @@ export const projects: Experience[] = [
       src: "/images/exhaust-full.jpg",
       alt: "SolidWorks render of the full valvetronic dual-exit exhaust assembly",
     },
+    extraImages: [
+      {
+        src: "/images/exhaust-diverter.png",
+        alt: "SolidWorks section view of the exhaust flow-diverter valve and its actuator",
+        badge: "Section View",
+      },
+    ],
     imageLayout: "wide",
     cardFit: "contain",
   },

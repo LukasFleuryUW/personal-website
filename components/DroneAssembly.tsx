@@ -1,11 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 
 /* -------------------------------------------------------------------------- */
-/*  Scroll-driven exploded assembly of the 5" custom quadcopter.              */
-/*  Pure SVG + a single scroll listener, no external libraries.               */
+/*  Drag-driven exploded assembly of the custom quadcopter.                   */
+/*  Pure SVG + pointer events, no external libraries.                         */
 /* -------------------------------------------------------------------------- */
+
+/* Start with the airframe already in place so the stage isn't empty. */
+const START = 0.08;
+/* Dragging across this fraction of the stage width goes from 0% to 100%. */
+const DRAG_SPAN = 1;
+const KEY_STEP = 0.04;
+/* One-time demo when the drone first scrolls into view: it assembles up to
+   DEMO_PEAK and back so visitors see that it moves. */
+const DEMO_PEAK = 0.32;
+const DEMO_MS = 2600;
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
@@ -384,61 +395,136 @@ function renderPart(id: string) {
 /* -------------------------------------------------------------------------- */
 
 export default function DroneAssembly() {
-  const scrollerRef = useRef<HTMLDivElement | null>(null);
-  const [progress, setProgress] = useState(0);
-  const [ready, setReady] = useState(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const drag = useRef<{ id: number; x: number; p: number; w: number } | null>(null);
+  const [progress, setProgress] = useState(START);
+  const [dragging, setDragging] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const touchedRef = useRef(false);
+  const demoFrame = useRef<number | null>(null);
 
+  const markTouched = () => {
+    touchedRef.current = true;
+    if (demoFrame.current !== null) cancelAnimationFrame(demoFrame.current);
+    demoFrame.current = null;
+    setTouched(true);
+  };
+
+  /* Play the demo once, the first time half the drone is on screen. */
   useEffect(() => {
-    setReady(true);
-    let raf = 0;
-
-    const update = () => {
-      raf = 0;
-      const el = scrollerRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const scrollable = el.offsetHeight - vh;
-      const scrolled = clamp(-rect.top, 0, scrollable);
-      const p = scrollable > 0 ? scrolled / scrollable : 0;
-      setProgress(p);
-    };
-
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const el = stageRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || touchedRef.current) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const tick = (now: number) => {
+          if (touchedRef.current) return;
+          const t = clamp((now - t0) / DEMO_MS);
+          /* 0 → 1 → 0, eased, so it goes out to the peak and back */
+          const k = ease(t < 0.5 ? t * 2 : 2 - t * 2);
+          setProgress(lerp(START, DEMO_PEAK, k));
+          demoFrame.current = t < 1 ? requestAnimationFrame(tick) : null;
+        };
+        demoFrame.current = requestAnimationFrame(tick);
+      },
+      { threshold: 0.5 }
+    );
+    io.observe(el);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
+      io.disconnect();
+      if (demoFrame.current !== null) cancelAnimationFrame(demoFrame.current);
     };
   }, []);
 
+  /* Drag anywhere on the drone: right assembles, left takes it apart. */
+  const onStageDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const el = stageRef.current;
+    if (!el) return;
+    el.setPointerCapture(e.pointerId);
+    drag.current = { id: e.pointerId, x: e.clientX, p: progress, w: el.clientWidth };
+    setDragging(true);
+    markTouched();
+  };
+  const onStageMove = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    setProgress(clamp(d.p + (e.clientX - d.x) / (d.w * DRAG_SPAN)));
+  };
+  const endDrag = (e: PointerEvent<HTMLDivElement>) => {
+    if (drag.current?.id !== e.pointerId) return;
+    drag.current = null;
+    setDragging(false);
+  };
+
+  /* Click or drag on the progress bar jumps straight to that point. */
+  const seekTrack = (clientX: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    setProgress(clamp((clientX - r.left) / r.width));
+  };
+  const onTrackDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    markTouched();
+    seekTrack(e.clientX);
+  };
+  const onTrackMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) seekTrack(e.clientX);
+  };
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    let next: number | null = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") next = progress + KEY_STEP;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = progress - KEY_STEP;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = 1;
+    if (next === null) return;
+    e.preventDefault();
+    markTouched();
+    setProgress(clamp(next));
+  };
+
   const active = currentCallout(progress);
+  const pct = Math.round(progress * 100);
 
   return (
     <>
     <section
-      ref={scrollerRef}
       aria-label="Drone assembly walkthrough"
-      /* Shorter scroll range — snappier pace, less time stuck in the loop. */
-      className="relative -mt-48 -mb-48 hidden md:block"
-      style={{ height: "150vh" }}
+      className="relative mt-16 hidden md:block"
     >
-      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
+      <div className="flex w-full items-center justify-center">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_1fr] items-center gap-8 px-6">
           {/* Left: SVG assembly */}
           <div className="relative aspect-square w-full">
+            <div
+              ref={stageRef}
+              role="slider"
+              tabIndex={0}
+              aria-label="Drone assembly. Drag or use the arrow keys to assemble."
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={pct}
+              aria-valuetext={`${pct}% assembled: ${active.title}`}
+              onPointerDown={onStageDown}
+              onPointerMove={onStageMove}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              onKeyDown={onKey}
+              className={`h-full w-full select-none rounded-lg outline-none focus-visible:ring-1 focus-visible:ring-accent/60 ${
+                dragging ? "cursor-grabbing" : "cursor-grab"
+              }`}
+              style={{ touchAction: "pan-y" }}
+            >
             <svg
               viewBox="-320 -320 640 640"
-              className="h-full w-full"
-              role="img"
-              aria-label="Exploded assembly of the custom quadcopter"
+              className="pointer-events-none h-full w-full"
+              aria-hidden
             >
               {/* faint reference grid */}
               <g opacity={0.08}>
@@ -451,7 +537,7 @@ export default function DroneAssembly() {
               </g>
 
               {parts.map((part) => {
-                const t = ready ? stage(progress, part.in, part.out) : 1;
+                const t = stage(progress, part.in, part.out);
                 const x = lerp(part.from.x, part.to.x, t);
                 const y = lerp(part.from.y, part.to.y, t);
                 const r = lerp(part.from.r ?? 0, part.to.r ?? 0, t);
@@ -467,27 +553,65 @@ export default function DroneAssembly() {
                 );
               })}
             </svg>
+            </div>
+
+            {/* First-visit hint, hidden once the visitor interacts */}
+            {!touched ? (
+              <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center gap-3">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="drag-hint-hand h-10 w-10 text-accent drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden
+                >
+                  {/* pointing hand */}
+                  <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11" />
+                  <path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2" />
+                  <path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4 15.5a1.5 1.5 0 0 1 2.4-1.8L9 16" />
+                </svg>
+                <span className="rounded-full border border-accent/60 bg-black/75 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.2em] text-accent shadow-lg">
+                  &larr; click &amp; drag to assemble &rarr;
+                </span>
+              </div>
+            ) : null}
 
             <div className="absolute inset-x-0 bottom-0 mx-auto flex w-full max-w-md items-center gap-3">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
                 assembly
               </span>
-              <div className="h-px flex-1 bg-white/10">
+              {/* Tall invisible hit area around the 1px bar so it's easy to grab */}
+              <div
+                ref={trackRef}
+                onPointerDown={onTrackDown}
+                onPointerMove={onTrackMove}
+                className="relative flex h-6 flex-1 cursor-pointer select-none items-center"
+                style={{ touchAction: "none" }}
+                aria-hidden
+              >
+                <div className="h-px w-full bg-white/10">
+                  <div className="h-full bg-accent" style={{ width: `${pct}%` }} />
+                </div>
                 <div
-                  className="h-full bg-accent transition-[width] duration-100"
-                  style={{ width: `${Math.round(progress * 100)}%` }}
+                  className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent ${
+                    touched ? "" : "thumb-pulse"
+                  }`}
+                  style={{ left: `${pct}%` }}
                 />
               </div>
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
-                {String(Math.round(progress * 100)).padStart(3, "0")}%
+                {String(pct).padStart(3, "0")}%
               </span>
             </div>
           </div>
 
           {/* Right: text callout */}
           <div>
-            <div className="font-mono text-xs uppercase tracking-[0.2em] text-ink-subtle">
-              Interactive · scroll to assemble
+            <div className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+              Interactive · drag the drone to assemble &rarr;
             </div>
             <h3 className="title mt-4 text-4xl md:text-5xl">Building it.</h3>
             <div className="mt-8 min-h-[140px]" key={active.title}>
@@ -503,7 +627,7 @@ export default function DroneAssembly() {
       </div>
       </section>
 
-      {/* Mobile fallback: the scroll-driven SVG needs width to read, so on
+      {/* Mobile fallback: the drag-driven SVG needs width to read, so on
           small screens show the same build story as a static step list. */}
       <section
         aria-label="Drone build walkthrough"

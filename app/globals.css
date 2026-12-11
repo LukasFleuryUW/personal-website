@@ -61,6 +61,21 @@ body {
 .fade-up-2 { animation: fadeUp 0.7s 0.15s ease-out both; }
 .fade-up-3 { animation: fadeUp 0.7s 0.25s ease-out both; }
 
+/* Drone assembly: hand icon that swipes side to side until first drag */
+@keyframes dragHint {
+  0%, 100% { transform: translateX(-18px); }
+  50%      { transform: translateX(18px); }
+}
+.drag-hint-hand { animation: dragHint 1.6s ease-in-out infinite; }
+
+/* Drone assembly: pulsing ring on the progress-bar handle */
+@keyframes thumbPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(217, 119, 87, 0.6); }
+  70%  { box-shadow: 0 0 0 10px rgba(217, 119, 87, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 119, 87, 0); }
+}
+.thumb-pulse { animation: thumbPulse 1.6s ease-out infinite; }
+
 .text-balance { text-wrap: balance; }
 .hairline { border-color: rgba(255, 255, 255, 0.08); }
 

@@ -51,7 +51,7 @@ export default function ProjectDetailPage({ params }: Params) {
       </div>
 
       <div className="fade-up-2 mt-6">
-        <ExperienceCard index={index + 1} data={project} />
+        <ExperienceCard index={index + 1} data={project} mediaFirst />
         {index === 0 ? <DroneAssembly /> : null}
       </div>
     </div>
