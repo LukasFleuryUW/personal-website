@@ -7,9 +7,9 @@ export const roles: Experience[] = [
     place: "Cambridge, ON",
     period: "Aug–Dec 2026 · current",
     bullets: [
-      "Model and draft lift plans in SolidWorks for 12 field crews running up-tower turbine repairs across North America. Crane position, rigging arrangement, and load path all built out as assemblies, sized to the component being swapped and the clearances on that specific tower.",
-      "Designed a yaw drive extractor that pulls failed yaw drives out of the nacelle. Hydraulic jacks brace against the bed plate to break the M20 bolts loose, which is the only way to get them out in a space that tight.",
-      "Design work on accessory lifting rigs and crane equipment that let crews swap major turbine components without a full crane teardown. Smaller setup, faster turnaround, less time the turbine spends offline.",
+      "Coordinated turbine repair operations and developed lift plans supporting 12 field crews, evaluating equipment requirements, site constraints, logistics, and safe execution across active wind farms.",
+      "Designed a custom hydraulic extraction device for turbine yaw drive removal, utilizing bed-plate reaction forces to overcome seized M20 fasteners and restricted nacelle access.",
+      "Engineered the design and implementation of custom equipment fixtures and rigging systems, enabling major turbine component replacement without extensive crane teardown.",
     ],
     tags: ["Wind Energy", "Lift Planning", "Design", "PDM"],
     image: {
@@ -23,9 +23,9 @@ export const roles: Experience[] = [
     place: "Puslinch, ON",
     period: "Jan–May 2026",
     bullets: [
-      "Drew up 80+ fabrication and assembly drawings for cranes and heavy-lift rigging. A lot of the work was pulling the drawing database into a cleaner, standardized state so field teams weren't working off inconsistent revisions.",
-      "Detailed setup, assembly, and usage drawings for heavy-lift transport systems like jack-and-slide and SPMT interfaces. The gear that moves massive loads across the ground. Clearer drawings mean less field improvisation and safer, faster installs.",
-      "Developed the drawing package for a 150-ton transformer install at Bruce Power and 100-ton steam generators at Pickering Nuclear. The drawings those crews worked off through the install.",
+      "Generated and revised 50+ fabrication drawings for crane and heavy-lift equipment, interpreting engineering specifications and manufacturing requirements to support mass fabrication and assembly.",
+      "Created detailed assembly, setup, and operational drawings for jack-and-slide and SPMT heavy-lift systems, translating engineering configurations into field-ready technical documentation.",
+      "Developed installation drawings supporting 150-ton transformer installations at Bruce Power and 100-ton steam generator replacements at Pickering Nuclear.",
     ],
     tags: ["AutoCAD", "Operations", "Heavy Lift", "Nuclear"],
     image: {

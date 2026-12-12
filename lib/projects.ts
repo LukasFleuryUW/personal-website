@@ -3,14 +3,14 @@ import type { Experience } from "@/components/ExperienceCard";
 export const projects: Experience[] = [
   {
     role: "8\" Autonomous Waypoint Drone",
-    org: "Design, build, and autonomy",
+    org: "Autonomous Waypoint Navigation",
     place: "Cambridge, ON",
     period: "2026 · ongoing",
     bullets: [
-      "Designed and built an 8-inch FPV-style quadcopter end-to-end on a fixed budget. The airframe started as an X-frame in SolidWorks with custom propellers and a 3D-printed flight-controller adapter sized around the actual electronics stack.",
-      "Integrated the full electronics stack: SpeedyBee F405 AIO flight controller, RS2205 brushless motors, 3S 2200mAh LiPo, FlySky RC link, GPS module, radio telemetry, and an FPV camera. Every electronic on the airframe soldered by hand, from ESC leads to the power distribution and receiver harness.",
-      "PID-tuned it in Betaflight across crash, fix, and fly cycles. Each crash sent me back to the printer, the soldering iron, or the tuning tab, and those iterations are what took it from wobble to stable hover and controlled flight.",
-      "Once hover was solid, flashed to ArduPilot and layered on GPS and radio telemetry to make the drone autonomous. It now follows pre-planned waypoint routes on its own, which was the goal of the build from the start.",
+      "Designed and fabricated a custom 8-inch FPV drone on a constrained budget, packaging the mechanical frame, electrical stack, and flight hardware into one airframe. The X-frame started in SolidWorks with custom propellers and a 3D-printed flight-controller adapter sized around the actual electronics stack.",
+      "Integrated the flight controller, brushless propulsion, GPS, radio telemetry, and FPV camera: a SpeedyBee F405 AIO flight controller, RS2205 brushless motors, a 3S 2200mAh LiPo, and a FlySky RC link. Every connection on the airframe was soldered by hand, from the ESC leads to the power distribution and receiver harness.",
+      "Troubleshot and PID-tuned the drone in Betaflight over repeated crash, fix, and fly cycles. Each crash sent me back to the printer, the soldering iron, or the tuning tab, and those iterations took it from wobble to stable hover and controlled flight.",
+      "Once hover was solid, configured ArduPilot flight control with GPS telemetry to run autonomous waypoint missions using onboard navigation. The drone follows pre-planned routes without pilot input, which was the goal of the build from the start.",
     ],
     tags: ["ArduPilot", "Autonomous Navigation", "Embedded Systems", "PID Control", "Systems Integration"],
     image: {
@@ -33,9 +33,9 @@ export const projects: Experience[] = [
     place: "Cambridge, ON",
     period: "2026",
     bullets: [
-      "Designed a 5-DOF robotic arm in SolidWorks, then 3D printed and assembled it from the ground up. The joints are driven by a mix of NEMA 17 steppers and MG995 servos, all coordinated by an Arduino. Every stepper joint runs through a custom two-stage 28:1 planetary gearbox I designed for this build, so one reduction unit covers each geared joint and only the housing changes to fit it.",
-      "Built a local control interface that bundles the arm's entire software stack into one easy-to-use system. From there, pick-and-place jobs are laid out as routes, and extra waypoints can be added between the pick and place points so the arm steers around obstructions instead of moving straight through them.",
-      "Ran torque load tests on the geared joints to check that each actuator was sized correctly for the load it carries. The results confirmed the arm could hold and move its payload without stalling the steppers or back-driving the gearboxes, which closed the loop between the CAD design and the finished hardware.",
+      "Designed a 5-DOF robotic arm in SolidWorks, then 3D printed and assembled it from the ground up. The arm integrates four NEMA 17 steppers and two MG995 servos under Arduino-based control. The first four joints each run through a custom two-stage 28:1 planetary gearbox designed for this build, so one reduction unit covers every geared joint and only the housing changes to fit it.",
+      "Developed NEEMAH OS, a local interface that bundles the arm's entire software stack (Arduino firmware, ROS 2, MoveIt 2, and RViz) into one easy-to-use control platform. Pick-and-place jobs are laid out as routes, and extra waypoints can be added between the pick and place points so the arm navigates around obstructions instead of moving straight through them.",
+      "Conducted torque-load testing across the geared joints to validate actuator sizing, evaluating payload capacity, holding torque, and resistance to gear backlash. The results confirmed the arm could hold and move its payload without stalling the steppers or back-driving the gearboxes, closing the loop between the CAD design and the finished hardware.",
     ],
     tags: ["Inverse Kinematics", "Mechanical Design", "Motion Planning", "ROS 2", "SolidWorks", "Stepper Control"],
     image: {
