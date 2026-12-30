@@ -55,7 +55,7 @@ export default function Footer() {
               <div className="flex items-center gap-3">
                 <Icon className="h-4 w-4 text-ink-muted transition group-hover:text-accent" />
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-subtle">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-subtle">
                     {label}
                   </div>
                   <div className="text-sm text-ink">{value}</div>

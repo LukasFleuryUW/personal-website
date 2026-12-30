@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import ProjectCarousel from "@/components/ProjectCarousel";
+import FeaturedProjects from "@/components/FeaturedProjects";
 import { roles, workSlug } from "@/lib/work";
 
 function SectionHeading({
@@ -70,7 +70,7 @@ export default function Home() {
 
       </div>
 
-      {/* Projects: auto-scrolling carousel, each card links to its page */}
+      {/* Projects: one large lead card, the rest below; each links to its page */}
       <section className="fade-up-3 mt-10 md:mt-12">
         <SectionHeading
           section="featured"
@@ -80,7 +80,7 @@ export default function Home() {
           cta="All projects"
         />
         <div className="mt-8">
-          <ProjectCarousel />
+          <FeaturedProjects />
         </div>
       </section>
 

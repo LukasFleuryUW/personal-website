@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { Experience } from "./ExperienceCard";
 import { slug } from "@/lib/projects";
 
-// Shared project card used on /projects and in the home-page carousel.
+// Shared project card used on /projects and the home page.
 export default function ProjectCard({
   project: p,
   index,
@@ -11,7 +11,6 @@ export default function ProjectCard({
   maxTags = 6,
   className = "",
   tabIndex,
-  inCarousel = false,
 }: {
   project: Experience;
   index: number;
@@ -19,7 +18,6 @@ export default function ProjectCard({
   maxTags?: number;
   className?: string;
   tabIndex?: number;
-  inCarousel?: boolean;
 }) {
   const cover = p.cardImage ?? p.image ?? {
     src: p.video!.poster ?? "",
@@ -45,7 +43,7 @@ export default function ProjectCard({
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-b from-white/[0.04] to-black/20">
         {badge ? (
-          <span className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-black/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
+          <span className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-black/55 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
             <span
               aria-hidden
               className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
@@ -99,7 +97,7 @@ export default function ProjectCard({
             {p.tags.slice(0, maxTags).map((t) => (
               <span
                 key={t}
-                className="rounded-full border border-white/8 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle"
+                className="rounded-full border border-white/8 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle"
               >
                 {t}
               </span>

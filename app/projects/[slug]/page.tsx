@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ExperienceCard from "@/components/ExperienceCard";
 import DroneAssembly from "@/components/DroneAssembly";
 import { projects, slug, getProject } from "@/lib/projects";
+import { pageMetadata } from "@/lib/seo";
 
 type Params = { params: { slug: string } };
 
@@ -15,10 +16,14 @@ export function generateMetadata({ params }: Params): Metadata {
   const found = getProject(params.slug);
   if (!found) return { title: "Project | Lukas Fleury" };
   const { project } = found;
-  return {
+  return pageMetadata({
     title: `${project.role} | Lukas Fleury`,
     description: project.bullets[0],
-  };
+    path: `/projects/${params.slug}`,
+    image: project.shareImage
+      ? { src: project.shareImage, alt: project.image?.alt ?? project.role }
+      : undefined,
+  });
 }
 
 export default function ProjectDetailPage({ params }: Params) {
@@ -52,7 +57,7 @@ export default function ProjectDetailPage({ params }: Params) {
 
       <div className="fade-up-2 mt-6">
         <ExperienceCard index={index + 1} data={project} mediaFirst />
-        {index === 0 ? <DroneAssembly /> : null}
+        {project.assembly === "drone" ? <DroneAssembly /> : null}
       </div>
     </div>
   );

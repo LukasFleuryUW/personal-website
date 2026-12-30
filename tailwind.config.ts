@@ -10,11 +10,13 @@ const config: Config = {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
+      // Tailwind has no 8% step by default; without this, border-white/8 is ignored.
+      opacity: { 8: "0.08" },
       colors: {
         ink: {
           DEFAULT: "#e8e6e2",
           muted: "#a8a49b",
-          subtle: "#6f6b62",
+          subtle: "#8f8a80",
         },
         surface: {
           DEFAULT: "#111113",

@@ -1,48 +1,52 @@
 import Image from "next/image";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About | Lukas Fleury",
   description:
-    "Waterloo Mechanical Engineering student with a shop-first approach to CAD, currently on co-op as an Operations Engineer at LiftWerx.",
-};
+    "Waterloo Mechanical Engineering student with a shop-first approach to CAD, with co-op experience at LiftWerx and Mammoet.",
+  path: "/about",
+});
 
 const stack = [
   { k: "CAD", v: "SolidWorks (CSWP) · AutoCAD · Inventor" },
+  { k: "Design", v: "FEA · GD&T (ASME Y14.5) · DFM" },
   { k: "CAM", v: "Mastercam" },
-  { k: "Shop", v: "Mill · Lathe · CNC · MIG · 3D Print · Soldering" },
-  { k: "Code", v: "C++ · MATLAB · Excel VBA · SAP" },
-  { k: "Control", v: "Arduino · ROS 2 · Betaflight · ArduPilot" },
+  { k: "Shop", v: "Manual Mill · Lathe · CNC · Laser Cutting · FDM Printing · MIG · Soldering" },
+  { k: "Code", v: "Python · C++ · MATLAB · Excel VBA" },
+  { k: "Control", v: "ROS 2 · MoveIt 2 · RViz · Arduino · Betaflight · ArduPilot" },
+  { k: "Tools", v: "PDM · SAP · Jira" },
 ];
 
 const facts = [
   { k: "Based", v: "Cambridge, ON" },
-  { k: "School", v: "University of Waterloo · Mechanical Engineering" },
-  { k: "Now", v: "Ops Eng Co-op · LiftWerx (current)" },
+  { k: "School", v: "University of Waterloo · BASc Mechanical Engineering" },
+  { k: "Grad", v: "Expected April 2030" },
+  { k: "Recent", v: "Operations Engineering Co-op · LiftWerx" },
   { k: "Next", v: "Available for Summer 2027 co-op" },
 ];
 
 const timeline = [
   {
-    year: "Fall 2026",
-    title: "LiftWerx · Operations Engineer Co-op",
-    body: "Own lift-plan production for 12 field crews across North America: procedures, crane loads, rigging dimensions, and site layouts for up-tower turbine work. Small design and drawing work between plans.",
+    year: "Aug–Dec 2026",
+    title: "LiftWerx · Operations Engineering Co-op",
+    body: "Coordinated wind turbine repairs and developed lift plans supporting 12 field crews across North America. Designed a hydraulic extraction device for yaw drive removal and a custom fixture for a 2,000 kg load, assessed with FEA.",
   },
   {
-    year: "Winter 2026",
+    year: "Jan–May 2026",
     title: "Mammoet · Engineering Co-op",
-    body: "Fabrication drawings for cranes, jack-and-slide, and SPMT rigging supporting nuclear and utility installs.",
+    body: "50+ fabrication drawings for crane and heavy-lift equipment, assembly and operational drawings for jack-and-slide and SPMT systems, and installation drawings for nuclear generating stations in Ontario.",
   },
   {
     year: "2025",
     title: "University of Waterloo",
-    body: "Started BASc in Mechanical Engineering. Joined WATFlight on the Mechanical team.",
+    body: "Started BASc in Mechanical Engineering, expected April 2030. Joined WATFlight on the Mechanical team.",
   },
   {
     year: "2024",
-    title: "SkillsOntario Precision Machining",
-    body: "1st place at the Waterloo Regional; represented at the provincial competition.",
+    title: "Skills Ontario · Precision Machining",
+    body: "1st place at the Waterloo Regional Competition; went on to compete at provincials.",
   },
   {
     year: "'23–'24",
@@ -86,9 +90,14 @@ export default function AboutPage() {
             me an appreciation for how things are actually made and the people
             behind the work. I&apos;ve spent hundreds of hours operating
             manufacturing equipment, and had the opportunity to compete
-            provincially in precision machining. This grew an emphasis on
-            learning from others, taking responsibility, and working as part of
-            a team.
+            provincially in precision machining. That taught me to learn from
+            others, take responsibility, and work as part of a team.
+          </p>
+          <p className="fade-up-2">
+            I also developed hands-on projects for the Ontario Youth
+            Apprenticeship Program (OYAP) curriculum. The projects were made
+            for 80+ students and cover blueprint reading, manual milling,
+            turning, CNC machining, and 3D printing.
           </p>
           <p className="fade-up-2">
             Through high school and university design teams, I&apos;ve had the
@@ -102,7 +111,7 @@ export default function AboutPage() {
             better understanding of the role engineering plays in real-world
             operations. At Mammoet, I worked around nuclear infrastructure,
             contributing to equipment designs and engineering drawings used by
-            field personnel. At LiftWerx, I develop lift plans for crews
+            field personnel. At LiftWerx, I developed lift plans for crews
             carrying out major wind turbine repairs, including gearbox,
             bearing, hub, and blade exchanges. Both experiences have reinforced
             how much precision, communication, and safety matter when

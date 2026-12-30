@@ -156,7 +156,7 @@ const callouts = [
   {
     at: 0.14,
     title: "Motors",
-    body: "Four RS2205 brushless motors at the arm ends, matched to the 3S pack and sized for the 8-inch prop load.",
+    body: "Four RS2205 brushless motors at the arm ends, matched to the 3S pack and 5-inch props.",
   },
   {
     at: 0.28,
@@ -176,7 +176,7 @@ const callouts = [
   {
     at: 0.58,
     title: "FPV camera",
-    body: "Analog FPV cam up front for the live feed. The pilot-view half of the build before autonomy took over.",
+    body: "Analog FPV cam up front for the live feed. The pilot-view half of the build before autonomy takes over.",
   },
   {
     at: 0.66,
@@ -186,12 +186,12 @@ const callouts = [
   {
     at: 0.8,
     title: "Propellers",
-    body: "Three-blade 8-inch props with a custom-designed geometry, modelled in SolidWorks and sized to the motor's torque curve.",
+    body: "Three-blade 5-inch props that I designed in SolidWorks and printed in PLA, sized to the motor's torque curve.",
   },
   {
     at: 0.95,
     title: "Crashed it. Tuned it. Flew it.",
-    body: "Early flights ended in the grass more than the sky. Each crash sent me back to Betaflight, the printer, or the soldering iron. Those iterations are what took it from wobble to stable hover, then to autonomous waypoint runs on ArduPilot.",
+    body: "Early flights ended in the grass more than the sky. Each crash sent me back to Betaflight, the printer, or the soldering iron. Those iterations are what took it from wobble to stable hover. Autonomous waypoint runs on ArduPilot are in progress.",
   },
 ];
 
@@ -580,7 +580,7 @@ export default function DroneAssembly() {
             ) : null}
 
             <div className="absolute inset-x-0 bottom-0 mx-auto flex w-full max-w-md items-center gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-subtle">
                 assembly
               </span>
               {/* Tall invisible hit area around the 1px bar so it's easy to grab */}
@@ -602,7 +602,7 @@ export default function DroneAssembly() {
                   style={{ left: `${pct}%` }}
                 />
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-subtle">
                 {String(pct).padStart(3, "0")}%
               </span>
             </div>
@@ -644,7 +644,7 @@ export default function DroneAssembly() {
               className="border-l border-white/10 pl-5"
             >
               <div className="flex items-baseline gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-subtle">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">

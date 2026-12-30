@@ -1,18 +1,19 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import ExperienceCard from "@/components/ExperienceCard";
 import { roles, earlyJobs, workSlug } from "@/lib/work";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Work | Lukas Fleury",
   description:
-    "Engineering co-op experience: current Operations Engineer at LiftWerx (wind turbine repair), and Mammoet heavy-lift drawings for Bruce Power and Pickering Nuclear.",
-};
+    "Engineering co-op experience: Operations Engineering at LiftWerx (wind turbine repair) and heavy-lift engineering drawings at Mammoet for nuclear generating stations in Ontario.",
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (
     <>
-      <PageHeader section="§02" eyebrow="work" title="Where I get paid." />
+      <PageHeader section="§02" eyebrow="work" title="Engineering experience." />
       <div className="mt-14">
         {roles.map((r, i) => (
           <ExperienceCard

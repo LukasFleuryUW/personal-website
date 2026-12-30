@@ -2,16 +2,16 @@ import type { Experience } from "@/components/ExperienceCard";
 
 export const roles: Experience[] = [
   {
-    role: "Operations Engineer Co-op",
+    role: "Operations Engineering Co-op",
     org: "LiftWerx",
     place: "Cambridge, ON",
-    period: "Aug–Dec 2026 · current",
+    period: "Aug–Dec 2026",
     bullets: [
-      "Coordinated turbine repair operations and developed lift plans supporting 12 field crews, evaluating equipment requirements, site constraints, logistics, and safe execution across active wind farms.",
+      "Coordinated wind turbine repair operations and developed lift plans supporting 12 field crews, evaluating equipment requirements, site constraints, logistics, and safe execution across active wind farms.",
       "Designed a custom hydraulic extraction device for turbine yaw drive removal, utilizing bed-plate reaction forces to overcome seized M20 fasteners and restricted nacelle access.",
-      "Engineered the design and implementation of custom equipment fixtures and rigging systems, enabling major turbine component replacement without extensive crane teardown.",
+      "Implemented rigging systems and designed a custom fixture for a 2,000 kg load, assessed with FEA, enabling major turbine component replacement without extensive crane teardown.",
     ],
-    tags: ["Wind Energy", "Lift Planning", "Design", "PDM"],
+    tags: ["Wind Energy", "Lift Planning", "Design", "FEA", "PDM"],
     image: {
       src: "/images/liftwerx-turbine.jpg",
       alt: "LiftWerx up-tower crane servicing a wind turbine hub",
@@ -23,9 +23,9 @@ export const roles: Experience[] = [
     place: "Puslinch, ON",
     period: "Jan–May 2026",
     bullets: [
-      "Generated and revised 50+ fabrication drawings for crane and heavy-lift equipment, interpreting engineering specifications and manufacturing requirements to support mass fabrication and assembly.",
+      "Generated and revised 50+ fabrication drawings for crane and heavy-lift equipment, interpreting engineering specifications and manufacturing requirements to support fabrication and assembly.",
       "Created detailed assembly, setup, and operational drawings for jack-and-slide and SPMT heavy-lift systems, translating engineering configurations into field-ready technical documentation.",
-      "Developed installation drawings supporting 150-ton transformer installations at Bruce Power and 100-ton steam generator replacements at Pickering Nuclear.",
+      "Developed installation drawings supporting 150-ton transformer and 100-ton steam generator replacements at nuclear generating stations in Ontario.",
     ],
     tags: ["AutoCAD", "Operations", "Heavy Lift", "Nuclear"],
     image: {

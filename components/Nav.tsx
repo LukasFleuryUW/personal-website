@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FileText, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 
 const links = [
@@ -17,6 +17,15 @@ const links = [
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const openButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+
+  // Close without leaving the page, and put keyboard focus back on the button.
+  const dismiss = useCallback(() => {
+    setOpen(false);
+    openButton.current?.focus();
+  }, []);
 
   // Close the mobile menu when the route changes
   useEffect(() => {
@@ -30,6 +39,41 @@ export default function Nav() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  // While open: focus the close button, close on Escape, keep Tab inside the menu.
+  useEffect(() => {
+    if (!open) return;
+    closeButton.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        dismiss();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = dialog.current?.querySelectorAll<HTMLElement>("a[href], button");
+      if (!items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    // The menu only exists below the md breakpoint, so close it if the screen widens.
+    const wide = window.matchMedia("(min-width: 768px)");
+    const onWide = () => {
+      if (wide.matches) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open, dismiss]);
 
   return (
     <>
@@ -87,13 +131,14 @@ export default function Nav() {
 
           {/* Mobile hamburger */}
           <button
+            ref={openButton}
             type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label="Open menu"
             aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="relative z-[70] inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-ink transition hover:border-white/25 md:hidden"
+            onClick={() => setOpen(true)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-ink transition hover:border-white/25 md:hidden"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            <Menu className="h-5 w-5" />
           </button>
         </div>
       </header>
@@ -101,17 +146,30 @@ export default function Nav() {
       {/* Mobile menu overlay — sibling of header so `fixed` really fixes to the viewport */}
       {open ? (
         <div
-          className="fixed inset-0 z-[60] md:hidden"
+          ref={dialog}
+          className="fixed inset-0 z-[60] bg-[#0d0d10] md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
         >
+          {/* Tapping any empty space in the menu closes it */}
           <div
-            className="absolute inset-0 bg-[#0d0d10]"
-            onClick={() => setOpen(false)}
-            aria-hidden
-          />
-          <div className="relative flex h-full flex-col overflow-y-auto pt-24">
+            className="flex h-full flex-col overflow-y-auto pb-8"
+            onClick={(e) => {
+              if (!(e.target as HTMLElement).closest("a, button")) dismiss();
+            }}
+          >
+            <div className="flex justify-end px-6 py-5">
+              <button
+                ref={closeButton}
+                type="button"
+                aria-label="Close menu"
+                onClick={dismiss}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-ink transition hover:border-white/25"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
             <nav
               aria-label="Mobile"
               className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6"
@@ -125,6 +183,7 @@ export default function Nav() {
                   <Link
                     key={l.href}
                     href={l.href}
+                    onClick={() => setOpen(false)}
                     style={{ animationDelay: `${i * 40}ms` }}
                     className={clsx(
                       "fade-up group flex items-center justify-between rounded-2xl border px-5 py-4 text-lg transition",
@@ -134,7 +193,7 @@ export default function Nav() {
                     )}
                   >
                     <span>{l.label}</span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-subtle">
                       §{String(i).padStart(2, "0")}
                     </span>
                   </Link>
@@ -152,7 +211,7 @@ export default function Nav() {
                   <FileText className="h-4 w-4" />
                   Resume
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent/70">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent/70">
                   pdf
                 </span>
               </a>

@@ -4,6 +4,7 @@ import "./globals.css";
 import Aurora from "@/components/Aurora";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { SITE_URL, pageMetadata } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,33 +24,13 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lukas Fleury | Mechanical Engineering",
-  description:
-    "Mechanical Engineering student at the University of Waterloo. I design, build, and automate — robotic arms, drones, and whatever's on the bench next.",
-  metadataBase: new URL("https://lukasfleury.com"),
-  openGraph: {
-    type: "website",
-    url: "https://lukasfleury.com",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
     title: "Lukas Fleury | Mechanical Engineering",
     description:
       "Mechanical Engineering student at the University of Waterloo. I design, build, and automate — robotic arms, drones, and whatever's on the bench next.",
-    siteName: "Lukas Fleury",
-    images: [
-      {
-        url: "/images/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Lukas Fleury — Mechanical Engineering portfolio",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Lukas Fleury | Mechanical Engineering",
-    description:
-      "I design, build, and automate — robotic arms, drones, and whatever's on the bench next.",
-    images: ["/images/og-image.png"],
-  },
+    path: "/",
+  }),
 };
 
 export default function RootLayout({

@@ -78,12 +78,14 @@ export type Experience = {
   mediaAspect?: string; // Tailwind aspect class for the side-by-side media strip
   cardFit?: "cover" | "contain"; // how the landing-card cover image fits
   cardRotate?: 0 | 90 | 180 | 270; // clockwise rotation of the landing-card cover
+  shareImage?: string; // 1200x630 preview shown when the project link is shared
+  assembly?: "drone"; // adds the interactive drone assembly to the project page
   cardImage?: { src: string; alt: string }; // card cover (carousel + /projects) only; project page media still uses `image`
 };
 
 function MediaBadge({ label }: { label: string }) {
   return (
-    <span className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-black/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
+    <span className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-black/55 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
       <span
         aria-hidden
         className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
@@ -379,7 +381,7 @@ export default function ExperienceCard({
             {data.tags.map((t) => (
               <span
                 key={t}
-                className="rounded-full border border-white/8 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle"
+                className="rounded-full border border-white/8 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle"
               >
                 {t}
               </span>
